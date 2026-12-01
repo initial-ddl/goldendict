@@ -3138,6 +3138,14 @@ void MainWindow::updateSuggestionList( const QString & newValue )
   }
 
   ui.wordList->setCursor( Qt::WaitCursor );
+
+  // The no-results mark describes the previous query; the new one has no
+  // verdict yet.
+  Utils::Widget::setNoResultColor( translateLine, false );
+  if ( !cfg.preferences.searchInDock ) {
+    translateBox->setNoResults( false );
+  }
+
   wordFinder.prefixMatch( req,
                           getActiveDicts(),
                           40,
@@ -3154,6 +3162,12 @@ void MainWindow::translateInputFinished( bool checkModifiers )
 void MainWindow::respondToTranslationRequest(
   const QString & word, bool checkModifiers, const QString & scrollTo, bool focus, bool newTab )
 {
+  // Opening an article must take priority over suggestion searches. In
+  // multi-word mode the latter queues one full-index scan per dictionary and
+  // can starve the global thread pool, leaving the article area blank.
+  wordFinder.cancel();
+  ui.wordList->unsetCursor();
+
   if ( !word.isEmpty() ) {
     Qt::KeyboardModifiers mods = QApplication::keyboardModifiers();
     if ( newTab || ( checkModifiers && ( mods & ( Qt::ControlModifier | Qt::ShiftModifier ) ) ) ) {
