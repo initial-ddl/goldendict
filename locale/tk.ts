@@ -931,6 +931,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>Aýdyň halaýanlar</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Göçür &amp; Ýokaryk</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Göçür &amp; Aşak</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2717,6 +2725,18 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Search mode: %1</source>
       <translation>Agtarma modu: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Log Faýly</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Klaviatura Gysgaldylmalary</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Häzir headword indeksini gurmak: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3605,11 +3625,11 @@ arkaly goşmaça makalalary gözlemek üçin bu opsiýany açyň</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Gümrük maşgalasy</translation>
+      <translation>Özel şrift maşgalasy</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Ýörite ululyklar</translation>
+      <translation>Özel şrift ululygy</translation>
     </message>
   </context>
   <context>

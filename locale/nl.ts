@@ -932,6 +932,14 @@ traditionele en hedendaagse spelling in het cyrillisch)</translation>
       <source>Clear Favorites</source>
       <translation>Favorieten wissen</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Move &amp;Up</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Move &amp;Down</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2718,6 +2726,18 @@ Om &apos;*&apos;te vinden, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbolen 
       <source>Search mode: %1</source>
       <translation>Zoekmodus: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Logbestand</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Sneltoetsen</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Nu het opbouwen van een headword-index: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3599,15 +3619,15 @@ van Stardict, Babylon en GLS woordenboeken</translation>
     </message>
     <message>
       <source>Interface Font</source>
-      <translation>Lettertype interface</translation>
+      <translation>Lettertype van de interface</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Aangepaste familie</translation>
+      <translation>Aangepaste lettertypefamilie</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Aangepaste grootte</translation>
+      <translation>Aangepaste lettertypegrootte</translation>
     </message>
   </context>
   <context>

@@ -932,6 +932,14 @@ a školní ortografií v cyrilici)</translation>
       <source>Clear Favorites</source>
       <translation>Vymazat Oblíbené</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Přesun a nahoru</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Přesun a dolů</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2718,6 +2726,18 @@ Pro zjištění &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbo
       <source>Search mode: %1</source>
       <translation>Režim vyhledávání: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Log soubor</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Klávesové zkratky</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Nyní budujeme index hesel: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3604,11 +3624,11 @@ ze Stardict, Babylon a GLS slovníků</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Zakázková rodina</translation>
+      <translation>Vlastní rodina písma</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Vlastní velikost</translation>
+      <translation>Vlastní velikost písma</translation>
     </message>
   </context>
   <context>

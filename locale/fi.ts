@@ -932,6 +932,14 @@ klassisen ja kouluortografian välillä kyrillisessä)</translation>
       <source>Clear Favorites</source>
       <translation>Tyhjennä Suosikit</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Siirrä ja ylös</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Siirrä &amp; alas</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2718,6 +2726,18 @@ Löytääksesi &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; tunnus
       <source>Search mode: %1</source>
       <translation>Hakutila: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Lokitiedosto</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Pikanäppäimet</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Nyt rakennetaan otsikkosanojen indeksiä: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3602,15 +3622,15 @@ alkaen alkaen alkupisteestä, Babylonista ja GLS-sanakirjoista</translation>
     </message>
     <message>
       <source>Interface Font</source>
-      <translation>Käyttöliittymän Kirjasin</translation>
+      <translation>Käyttöliittymän kirjasin</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Mukautettu perhe</translation>
+      <translation>Mukautettu kirjasinperhe</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Mukautettu koko</translation>
+      <translation>Mukautettu kirjasinkoko</translation>
     </message>
   </context>
   <context>

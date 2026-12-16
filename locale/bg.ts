@@ -932,6 +932,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>Изчистване на любими</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Преместване и нагоре</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Преместване и надолу</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2718,6 +2726,18 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Search mode: %1</source>
       <translation>Режим на търсене: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Лог файл</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Клавишни комбинации</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Сега изграждаме индекс на заглавни думи: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3603,11 +3623,11 @@ from Stardict, Babylon and GLS dictionaries</source>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Персонализирано семейство</translation>
+      <translation>Персонализирано семейство шрифтове</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Персонализиран размер</translation>
+      <translation>Персонализиран размер на шрифта</translation>
     </message>
   </context>
   <context>

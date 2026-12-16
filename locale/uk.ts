@@ -931,6 +931,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>Видалити уподобання</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Move &amp; Up</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Move &amp; Down</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2718,6 +2726,18 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Search mode: %1</source>
       <translation>Режим пошуку: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Файл журналу</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Комбінації клавіш</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Тепер формуємо індекс головних слів: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3606,11 +3626,11 @@ from Stardict, Babylon and GLS dictionaries</source>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Кастомна сімейство</translation>
+      <translation>Користувацьке сімейство шрифтів</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Індивідуальний розмір</translation>
+      <translation>Користувацький розмір шрифту</translation>
     </message>
   </context>
   <context>

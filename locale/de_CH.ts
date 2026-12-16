@@ -930,6 +930,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>Favoriten löschen</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>&amp;Nach oben verschieben</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>&amp;Nach unten verschieben</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2716,6 +2724,18 @@ Um folgende Symbole zu finden &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos
       <source>Search mode: %1</source>
       <translation>Suchmodus: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Protokolldatei</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Tastaturkürzel</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Stichwortindex wird erstellt: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3594,11 +3614,11 @@ Stardict, Babylon und GLS Wörterbüchern wünschen.</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Benutzerdefinierte Familie</translation>
+      <translation>Benutzerdefinierte Schriftfamilie</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Benutzerdefinierte Grösse</translation>
+      <translation>Benutzerdefinierte Schriftgrösse</translation>
     </message>
   </context>
   <context>

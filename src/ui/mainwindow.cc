@@ -34,6 +34,7 @@
 #include <QCursor>
 #include <QCloseEvent>
 #include <QDesktopServices>
+#include <QFile>
 #include <QCryptographicHash>
 #include <QFileDialog>
 #include <QPrinter>
@@ -43,6 +44,7 @@
 #include <QRunnable>
 #include <QThreadPool>
 #include <QSslConfiguration>
+#include <QSslSocket>
 #include <QStyleFactory>
 #include <QStyleHints>
 #include <QNetworkProxyFactory>
@@ -58,6 +60,7 @@
 
 #include "dictinfo.hh"
 #include "historypanewidget.hh"
+#include "touchscroll.hh"
 #include "utils.hh"
 #include "help.hh"
 #include "resourceschemehandler.hh"
@@ -112,6 +115,10 @@ class InitSSLRunnable: public QRunnable
   {
     /// This action force SSL library initialisation which may continue a few seconds
     QSslConfiguration::setDefaultConfiguration( QSslConfiguration::defaultConfiguration() );
+    /// Log the TLS backends to help diagnose "TLS initialization failed" reports.
+    /// That error means the active backend (e.g. cert-only) does not implement QSslSocket.
+    qDebug() << "TLS backends:" << QSslSocket::availableBackends() << "active:" << QSslSocket::activeBackend()
+             << "supportsSsl:" << QSslSocket::supportsSsl();
   }
 };
 
@@ -497,6 +504,10 @@ MainWindow::MainWindow( Config::Class & cfg_ ):
   ui.dictsPane->setTitleBarWidget( &dictsPaneTitleBar );
   ui.dictsList->setContextMenuPolicy( Qt::CustomContextMenu );
 
+  // Touch screens: a finger drag pans these lists instead of selecting entries.
+  enableTouchScrolling( ui.wordList );
+  enableTouchScrolling( ui.dictsList );
+
   connect( ui.dictsPane, &QDockWidget::visibilityChanged, this, &MainWindow::dictsPaneVisibilityChanged );
 
   connect( ui.dictsList, &QListWidget::itemClicked, this, &MainWindow::foundDictsPaneClicked );
@@ -806,9 +817,14 @@ MainWindow::MainWindow( Config::Class & cfg_ ):
   connect( ui.visitHomepage, &QAction::triggered, this, &MainWindow::visitHomepage );
   connect( ui.visitForum, &QAction::triggered, this, &MainWindow::visitForum );
   connect( ui.openConfigFolder, &QAction::triggered, this, &MainWindow::openConfigFolder );
+  connect( ui.openLogFile, &QAction::triggered, this, &MainWindow::openLogFile );
+  ui.openLogFile->setEnabled( cfg.preferences.enableApplicationLog );
   connect( ui.about, &QAction::triggered, this, &MainWindow::showAbout );
   connect( ui.showReference, &QAction::triggered, this, []() {
     Help::openHelpWebpage();
+  } );
+  connect( ui.showShortcuts, &QAction::triggered, this, []() {
+    Help::openHelpWebpage( Help::section::ui_shortcuts );
   } );
 
   connect( groupListInDock, &GroupComboBox::currentIndexChanged, this, &MainWindow::currentGroupChanged );
@@ -875,6 +891,12 @@ MainWindow::MainWindow( Config::Class & cfg_ ):
            &HeadwordCache::HeadwordIndexing::newIndexingName,
            this,
            &MainWindow::showHeadwordsCacheIndexingName );
+
+  // Xapian headword index build progress (suffix / multi-word lookups)
+  connect( GlobalBroadcaster::instance(),
+           &GlobalBroadcaster::indexingHeadwordsXapian,
+           this,
+           &MainWindow::showHeadwordsXapianIndexingName );
 
   // When FTS state changes (from DictInfo), stop indexing and schedule restart
   connect( GlobalBroadcaster::instance(), &GlobalBroadcaster::stopFtsIndexing, this, [ this ]() {
@@ -1210,7 +1232,13 @@ void MainWindow::updateMatchResults( bool finished )
     for ( const auto & result : results ) {
       _results << result.first;
     }
-    translateBox->setModel( _results );
+
+    // A partial update can carry no rows while the search is still running.
+    // Replacing the model then would hide the popup, so keep the previous
+    // suggestions until there are real results or the search has finished.
+    if ( finished || !_results.isEmpty() ) {
+      translateBox->setModel( _results );
+    }
   }
 
   if ( finished ) {
@@ -2899,6 +2927,7 @@ void MainWindow::editPreferences()
     }
 
     Logger::switchLoggingMethod( cfg.preferences.enableApplicationLog );
+    ui.openLogFile->setEnabled( cfg.preferences.enableApplicationLog );
 
     Config::save( cfg );
   }
@@ -3426,6 +3455,24 @@ bool MainWindow::eventFilter( QObject * obj, QEvent * ev )
 #if defined( Q_OS_WIN )
 bool MainWindow::event( QEvent * event )
 {
+  // A standby resume re-enumerates the display outputs. Qt keeps the same
+  // QScreen in that case, so screenAdded is not emitted and the window can be
+  // left with a blank client area (frame painted, children not laid out or
+  // repainted). ScreenChangeInternal is delivered on every screen change, so
+  // force a full relayout/repaint of the central area once a primary screen is
+  // available again.
+  if ( event->type() == QEvent::ScreenChangeInternal ) {
+    QTimer::singleShot( 0, this, [ this ]() {
+      if ( QGuiApplication::primaryScreen() ) {
+        if ( ui.centralWidget ) {
+          ui.centralWidget->updateGeometry();
+          ui.centralWidget->update();
+        }
+        update();
+      }
+    } );
+  }
+
   // Handle theme change events on Windows
   if ( event->type() == QEvent::ThemeChange || event->type() == QEvent::ApplicationPaletteChange ) {
     // Update UI appearance
@@ -3656,6 +3703,24 @@ void MainWindow::showTranslationForDicts( const QString & inWord,
                         ignoreDiacritics );
 }
 
+#ifdef Q_OS_WIN
+/// Windows only lets the foreground process - or one that was recently granted
+/// the right, as WM_HOTKEY does - hand the foreground to another window. Hotkeys
+/// routed through the WH_KEYBOARD_LL hook (pass-through sequences such as
+/// Ctrl+C+C) never receive WM_HOTKEY, so a background GoldenDict cannot raise
+/// itself with a plain SetForegroundWindow. SwitchToThisWindow performs the
+/// switch without attaching to the foreground thread's input queue, so a hung
+/// foreground thread cannot block our GUI thread (issue #3253).
+static void acquireForeground( QWidget * window )
+{
+  const HWND hwnd = reinterpret_cast< HWND >( window->winId() );
+  SetForegroundWindow( hwnd );
+  if ( GetForegroundWindow() != hwnd ) {
+    SwitchToThisWindow( hwnd, TRUE );
+  }
+}
+#endif
+
 void MainWindow::toggleMainWindow( bool ensureShow )
 {
   bool shown = false;
@@ -3676,6 +3741,9 @@ void MainWindow::toggleMainWindow( bool ensureShow )
   if ( !isVisible() ) {
     show();
 
+#ifdef Q_OS_WIN
+    acquireForeground( this );
+#endif
     activateWindow();
     raise();
     shown = true;
@@ -3687,11 +3755,17 @@ void MainWindow::toggleMainWindow( bool ensureShow )
     else {
       showNormal();
     }
+#ifdef Q_OS_WIN
+    acquireForeground( this );
+#endif
     activateWindow();
     raise();
     shown = true;
   }
   else if ( !isActiveWindow() ) {
+#ifdef Q_OS_WIN
+    acquireForeground( this );
+#endif
     activateWindow();
     if ( cfg.preferences.raiseWindowOnSearch ) {
       raise();
@@ -3943,6 +4017,11 @@ void MainWindow::visitHomepage()
 void MainWindow::openConfigFolder()
 {
   QDesktopServices::openUrl( QUrl::fromLocalFile( Config::getConfigDir() ) );
+}
+
+void MainWindow::openLogFile()
+{
+  QDesktopServices::openUrl( QUrl::fromLocalFile( Logger::getLogFilePath() ) );
 }
 
 void MainWindow::visitForum()
@@ -5094,6 +5173,16 @@ void MainWindow::showHeadwordsCacheIndexingName( const QString & name )
   }
   else {
     mainStatusBar->setBackgroundMessage( tr( "Now building headwords cache: " ) + name );
+  }
+}
+
+void MainWindow::showHeadwordsXapianIndexingName( const QString & name )
+{
+  if ( name.isEmpty() ) {
+    mainStatusBar->setBackgroundMessage( QString() );
+  }
+  else {
+    mainStatusBar->setBackgroundMessage( tr( "Now building headword index: " ) + name );
   }
 }
 

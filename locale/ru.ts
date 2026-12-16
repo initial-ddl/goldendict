@@ -934,6 +934,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>Очистить избранное</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Move &amp; Up</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Двигаться и опускаться вниз</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2720,6 +2728,18 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Search mode: %1</source>
       <translation>Режим поиска: %1</translation>
+    </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Файл журнала</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Сочетания клавиш</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Теперь составляем индекс заголовков: </translation>
     </message>
   </context>
   <context>

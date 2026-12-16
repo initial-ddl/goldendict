@@ -926,6 +926,14 @@ Todos los items seleccionados serán borrados. ¿Quiere continuar?</translation>
       <source>Clear Favorites</source>
       <translation>Munatanaka Q'umachaña</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Jalsu &amp;Waranta</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Jalsu &amp;Khuranta</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2763,6 +2771,18 @@ Error de importación: datos incorrectos en el fichero.</translation>
       <source>Search mode: %1</source>
       <translation>Kunjams thaqhaña: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Qillqawi Wayaqa</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Teclado uchakatañampi</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Uka sutinchäwixa luraskiwa: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3692,7 +3712,7 @@ Activar esta opción para realizar búsquedas adicionales con listas de sinónim
     </message>
     <message>
       <source>Interface Font</source>
-      <translation>Interfaz ukax Fuente ukawa</translation>
+      <translation>Interfaz Qillqa</translation>
     </message>
     <message>
       <source>Custom family</source>

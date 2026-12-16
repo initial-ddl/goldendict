@@ -932,6 +932,14 @@ between classic and school orthography in cyrillic)</translation>
       <source>Clear Favorites</source>
       <translation type="unfinished">Clear Favorites</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Suli &amp;Fوق</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Suli &amp;Dadus</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2718,6 +2726,18 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Search mode: %1</source>
       <translation>Talɣa n unadi: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Afaylu n uselken</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Ibaɣuren n unasiw</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Agga i ttwakennad tbadut n wawalen: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3602,15 +3622,15 @@ from Stardict, Babylon and GLS dictionaries</translation>
     </message>
     <message>
       <source>Interface Font</source>
-      <translation>Interface Font</translation>
+      <translation>Tasefsit n ugrudem</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Tawacult yebnan</translation>
+      <translation>Tawacult n tsefsit</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Aqedduḥ yebnan</translation>
+      <translation>Aqedduḥ n tsefsit</translation>
     </message>
   </context>
   <context>

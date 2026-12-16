@@ -932,6 +932,14 @@ między ortografią klasyczną i szkolną w cyrylicy)</translation>
       <source>Clear Favorites</source>
       <translation>Wyczyść ulubione</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Move &amp; Up</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Przesuń i Opuszczaj</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2718,6 +2726,18 @@ Aby odnaleźć symbole „*”, „?”, „[” i „]”, należy użyć odpow
       <source>Search mode: %1</source>
       <translation>Tryb wyszukiwania: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Plik dziennika</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Skróty klawiaturowe</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Teraz budujemy indeks haseł: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3604,11 +3624,11 @@ ze słowników Stardict, Babylon i GLS</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Rodzina niestandardowa</translation>
+      <translation>Niestandardowa rodzina czcionek</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Rozmiar niestandardowy</translation>
+      <translation>Niestandardowy rozmiar czcionki</translation>
     </message>
   </context>
   <context>

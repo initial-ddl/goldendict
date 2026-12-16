@@ -689,6 +689,11 @@ string getHeadwordsSuffix()
   return "_HW_x";
 }
 
+string getHeadwordsXapianSuffix()
+{
+  return ".hwx.x";
+}
+
 void Class::setIndexedHeadwordsCount( long count )
 {
   indexedHeadwordsCount = count;
@@ -699,6 +704,16 @@ void Class::setIndexedHeadwordsCount( long count )
     emit GlobalBroadcaster::instance() -> indexingHeadwordsCache(
       QString( "%1......%%2" ).arg( QString::fromStdString( getName() ) ).arg( newProgress ) );
   }
+}
+
+void Class::setIndexedHeadwordsXapianProgress( int progress )
+{
+  if ( progress == lastHWXapianProgress ) {
+    return;
+  }
+  lastHWXapianProgress = progress;
+  emit GlobalBroadcaster::instance()
+    -> indexingHeadwordsXapian( QString( "%1......%%2" ).arg( QString::fromStdString( getName() ) ).arg( progress ) );
 }
 
 QString generateRandomDictionaryId()

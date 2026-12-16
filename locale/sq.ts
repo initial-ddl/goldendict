@@ -931,6 +931,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>Pastro të preferuarat</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Lëviz dhe Lart</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Lëviz dhe Poshtë</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2717,6 +2725,18 @@ Për të gjetur &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; simbo
       <source>Search mode: %1</source>
       <translation>Mënyra e kërkimit: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp; Log File</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Shkurtoret e tastierës</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Tani po ndërtohet indeksi i fjalëve kryesore: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3598,11 +3618,11 @@ nga fjalorët Stardict, Babylon dhe GLS</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Familja e personalizuar</translation>
+      <translation>Familja e personalizuar e shkronjave</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Madhësia e personalizuar</translation>
+      <translation>Madhësia e personalizuar e shkronjave</translation>
     </message>
   </context>
   <context>

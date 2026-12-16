@@ -917,6 +917,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>Ачысціць выбранае</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Перамясціць выш&amp;эй</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Перамясціць ніж&amp;эй</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2703,6 +2711,18 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Search mode: %1</source>
       <translation type="unfinished">Search mode: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Файл журнала</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Камбінацыі клавіш</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Цяпер ствараецца індэкс загалоўных слоў: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3580,11 +3600,11 @@ from Stardict, Babylon and GLS dictionaries</source>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Карыстальніцкае сямейства</translation>
+      <translation>Уласнае сямейства шрыфтоў</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Карыстальніцкі памер</translation>
+      <translation>Уласны памер шрыфта</translation>
     </message>
   </context>
   <context>

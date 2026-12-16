@@ -932,6 +932,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>پاک کردن موارد دلخواه</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>حرکت و بالا</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>جابجایی و پایین</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2718,6 +2726,18 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Search mode: %1</source>
       <translation>حالت جستجو: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;فایل گزارش</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>میانبرهای صفحه کلید</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>اکنون در حال ساخت فهرست کلمات سربره: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3602,11 +3622,11 @@ from Stardict, Babylon and GLS dictionaries</source>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>خانواده سفارشی</translation>
+      <translation>خانواده فونت سفارشی</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>اندازه سفارشی</translation>
+      <translation>اندازه فونت سفارشی</translation>
     </message>
   </context>
   <context>

@@ -931,6 +931,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>पसंदीदा साफ़ करें</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>मूव और ऊपर</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>मूव और डाउन</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2717,6 +2725,18 @@ Pour rechercher les symboles &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;
       <source>Search mode: %1</source>
       <translation>खोज मोड: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>लॉग फ़ाइल</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>कीबोर्ड शॉर्टकट्स</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>अब हेडवर्ड इंडेक्स बना रहा हूँ: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3591,11 +3611,11 @@ from Stardict, Babylon and GLS dictionaries</source>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>कस्टम परिवार</translation>
+      <translation>कस्टम फ़ॉन्ट परिवार</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>कस्टम आकार</translation>
+      <translation>कस्टम फ़ॉन्ट आकार</translation>
     </message>
   </context>
   <context>

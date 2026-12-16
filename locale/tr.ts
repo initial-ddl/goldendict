@@ -932,6 +932,14 @@ arasındaki farkı giderir)</translation>
       <source>Clear Favorites</source>
       <translation>Açık Favoriler</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Yukarı Hareket Et</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Hareket &amp; Aşağı</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2718,6 +2726,18 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Search mode: %1</source>
       <translation>Arama modu: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Günlük Dosyası</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Klavye Kısayolları</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Şimdi başkelimeler indeksi oluşturuyor: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3602,11 +3622,11 @@ eşanlamlı listeleri aracılığıyla ekstra makale aramasını etkinleştirmek
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Özel aile</translation>
+      <translation>Özel yazı tipi ailesi</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Özel boyut</translation>
+      <translation>Özel yazı tipi boyutu</translation>
     </message>
   </context>
   <context>

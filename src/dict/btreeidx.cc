@@ -17,7 +17,11 @@
 #include <algorithm>
 #include <zlib.h>
 #include "config.hh"
+#include "headwordindex.hh"
 #include "headwordscache.hh"
+
+#include <QDir>
+#include <QFileInfo>
 
 namespace BtreeIndexing {
 
@@ -511,6 +515,16 @@ sptr< Dictionary::WordSearchRequest > BtreeDictionary::suffixMatch( const std::u
                                                                     unsigned long maxResults )
 
 {
+  // Use the Xapian headword index when it is ready (O(log N + k) instead of a
+  // full btree scan). While it is being built, fall back to the btree path so
+  // the feature keeps working.
+  if ( haveHeadwordsXapianIndex() ) {
+    return std::make_shared< HeadwordIndex::WordSearchRequest >( *this,
+                                                                 str,
+                                                                 Dictionary::WordMatchMode::Suffix,
+                                                                 maxResults );
+  }
+
   return std::make_shared< BtreeWordSearchRequest >( *this,
                                                      str,
                                                      0,
@@ -525,6 +539,13 @@ sptr< Dictionary::WordSearchRequest > BtreeDictionary::multiWordMatch( const std
                                                                        unsigned long maxResults )
 
 {
+  if ( haveHeadwordsXapianIndex() ) {
+    return std::make_shared< HeadwordIndex::WordSearchRequest >( *this,
+                                                                 str,
+                                                                 Dictionary::WordMatchMode::MultiWord,
+                                                                 maxResults );
+  }
+
   return std::make_shared< BtreeWordSearchRequest >( *this,
                                                      str,
                                                      0,
@@ -1576,6 +1597,68 @@ std::string BtreeDictionary::headwordsCachePath() const
   return Config::getIndexDir().toStdString() + getId() + Dictionary::getHeadwordsSuffix();
 }
 
+std::string BtreeDictionary::headwordsXapianPath() const
+{
+  return Config::getIndexDir().toStdString() + getId() + Dictionary::getHeadwordsXapianSuffix();
+}
+
+void BtreeDictionary::makeHeadwordsXapianIndex( QAtomicInt & isCancelled )
+{
+  const std::string finalPath = headwordsXapianPath();
+  if ( finalPath.empty() ) {
+    return;
+  }
+
+  // The index is built from the mmap'd headword cache. Older installs may not
+  // have it yet; in that case skip and retry on the next run (the indexing
+  // pipeline builds the cache first, so this only happens if that failed).
+  const std::string cachePath = headwordsCachePath();
+  const QFileInfo cacheInfo( QString::fromStdString( cachePath ) );
+  if ( !cacheInfo.exists() ) {
+    qWarning() << "makeHeadwordsXapianIndex: headword cache missing for" << QString::fromStdString( getName() );
+    return;
+  }
+
+  const std::string cacheMtime = std::to_string( cacheInfo.lastModified().toMSecsSinceEpoch() );
+
+  // Dictionary changed -> the index and its build progress are stale.
+  if ( Dictionary::needToRebuildIndex( getDictionaryFilenames(), finalPath ) ) {
+    QDir( QString::fromStdString( finalPath ) ).removeRecursively();
+  }
+
+  if ( HeadwordIndex::isValidIndex( finalPath, cacheMtime ) ) {
+    markHeadwordsXapianCompleted();
+    return;
+  }
+
+  const QString name = QString::fromStdString( getName() );
+  qDebug() << "makeHeadwordsXapianIndex: building for" << name;
+
+  // A restarted indexing pass reuses the same dictionary object, so the
+  // notification state of the previous attempt must not suppress the first
+  // progress update of this one.
+  resetHeadwordsXapianProgress();
+
+  const bool built =
+    HeadwordIndex::buildIndex( cachePath,
+                               finalPath,
+                               cacheMtime,
+                               isCancelled,
+                               [ this ]( uint32_t done, uint32_t total ) {
+                                 const int progress =
+                                   total > 0 ? static_cast< int >( static_cast< uint64_t >( done ) * 100 / total ) : 0;
+                                 setIndexedHeadwordsXapianProgress( progress );
+                               } );
+
+  if ( built ) {
+    markHeadwordsXapianCompleted();
+    qDebug() << "makeHeadwordsXapianIndex: finished for" << name;
+  }
+  else {
+    qWarning() << "makeHeadwordsXapianIndex: not completed for" << name << "(progress is kept, the next run resumes)";
+  }
+}
+
 void BtreeDictionary::makeHeadwordsCache( QAtomicInt & isCancelled )
 {
   const std::string finalPath    = headwordsCachePath();
@@ -1586,11 +1669,24 @@ void BtreeDictionary::makeHeadwordsCache( QAtomicInt & isCancelled )
     return;
   }
 
-  // Check stale marker -- wipe if dict changed
+  // Check stale marker -- wipe if dict changed. This must run before the
+  // init guard below: it depends only on the dictionary file names, and a
+  // stale cache would otherwise survive a failed initialization and be
+  // picked up by the Xapian index builder and HeadwordListModel.
   if ( Dictionary::needToRebuildIndex( getDictionaryFilenames(), finalPath ) ) {
     QFile::remove( QString::fromStdString( finalPath ) );
     QFile::remove( QString::fromStdString( progressPath ) );
     QFile::remove( QString::fromStdString( dataTmpPath ) );
+  }
+
+  // Dictionaries with deferred initialization (DSL, MDX) open their btree
+  // index there, which may not have happened yet when the background cache
+  // builder runs. Using the index before openIndex() would dereference a null
+  // file, so wait for the init to complete and bail out if it failed.
+  const string & initError = ensureInitDone();
+  if ( !initError.empty() ) {
+    qWarning( "makeHeadwordsCache: dictionary init failed, skipping \"%s\": %s", getName().c_str(), initError.c_str() );
+    return;
   }
 
   // Already have a valid cache? Skip.

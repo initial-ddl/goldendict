@@ -932,6 +932,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>Пок кардани дӯстдоштаҳо</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Бо&amp;ло</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Поён &amp;овардан</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2718,6 +2726,18 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Search mode: %1</source>
       <translation>Ҳолати ҷустуҷӯ: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Сабти файл</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Миёнбурҳои клавиатура</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Акнун индеksi сарлавҳа сохта истодааст: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3605,11 +3625,11 @@ from Stardict, Babylon and GLS dictionaries</source>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Оилаи фармоишӣ</translation>
+      <translation>Оилаи шрифти фармоишӣ</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Андозаи фармоишӣ</translation>
+      <translation>Андозаи шрифти фармоишӣ</translation>
     </message>
   </context>
   <context>

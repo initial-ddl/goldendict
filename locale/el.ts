@@ -934,6 +934,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>Εκκαθάριση Αγαπημένων</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Μετακίνηση &amp; Πάνω</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Μετακίνηση &amp; Κάτω</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2720,6 +2728,18 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Search mode: %1</source>
       <translation>Λειτουργία αναζήτησης: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Αρχείο καταγραφής</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Συντομεύσεις πληκτρολογίου</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Τώρα δημιουργία ευρετηρίου λέξεων-κλειδιών: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3607,11 +3627,11 @@ from Stardict, Babylon and GLS dictionaries</source>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Προσαρμοσμένη οικογένεια</translation>
+      <translation>Προσαρμοσμένη οικογένεια γραμματοσειρών</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Προσαρμοσμένο μέγεθος</translation>
+      <translation>Προσαρμοσμένο μέγεθος γραμματοσειράς</translation>
     </message>
   </context>
   <context>

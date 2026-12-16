@@ -931,6 +931,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>명백한 페이버릿</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>이동 및 위로</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>이동 &amp; 아래로</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2717,6 +2725,18 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Search mode: %1</source>
       <translation>검색 모드: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;로그 파일</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>키보드 단축키</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>이제 헤드워드 인덱스를 구축하고 있습니다: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3602,11 +3622,11 @@ from Stardict, Babylon and GLS dictionaries</source>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>커스텀 패밀리</translation>
+      <translation>사용자 지정 글꼴 패밀리</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>맞춤 사이즈</translation>
+      <translation>사용자 지정 글꼴 크기</translation>
     </message>
   </context>
   <context>

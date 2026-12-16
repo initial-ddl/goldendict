@@ -931,6 +931,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>Išvalyti parankinius</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Move &amp;Up</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Move &amp; Down</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2718,6 +2726,18 @@ Norėdami atverti parsisiuntimo puslapį, spauskite &lt;b&gt;Parsisiųsti&lt;/b&
       <source>Search mode: %1</source>
       <translation>Paieškos režimas: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;žurnalo failas</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Klaviatūros spartieji klavišai</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Dabar kuriant headword indeksą: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3603,11 +3623,11 @@ from Stardict, Babylon and GLS dictionaries</source>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Individuali šeima</translation>
+      <translation>Individuali šriftų šeima</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Individualus dydis</translation>
+      <translation>Individualus šrifto dydis</translation>
     </message>
   </context>
   <context>

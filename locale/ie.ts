@@ -932,6 +932,14 @@ between classic and school orthography in cyrillic)</translation>
       <source>Clear Favorites</source>
       <translation type="unfinished">Clear Favorites</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Mover a&amp;p</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Mover ab&amp;os</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2718,6 +2726,18 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Search mode: %1</source>
       <translation>Mode de sercha: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation type="unfinished">&amp;Log File</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Claviero-shortcutages</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Nu edific indice de headword: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3602,7 +3622,7 @@ from Stardict, Babylon and GLS dictionaries</translation>
     </message>
     <message>
       <source>Interface Font</source>
-      <translation>Interface Font</translation>
+      <translation>Fonte de interfacie</translation>
     </message>
     <message>
       <source>Custom family</source>

@@ -916,6 +916,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>Xóa Mục yêu thích</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Move &amp; Up</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Di chuyển &amp; Xuống</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2701,6 +2709,18 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
     <message>
       <source>Search mode: %1</source>
       <translation>Chế độ tìm kiếm: %1</translation>
+    </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Tệp Nhật ký</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Phím tắt bàn phím</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Bây giờ xây dựng chỉ mục từ đầu: </translation>
     </message>
   </context>
   <context>

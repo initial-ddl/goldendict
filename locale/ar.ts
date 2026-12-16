@@ -931,6 +931,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>مسح المفضلة</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>التحرك والتقدم</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>التحرك والأسفل</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2717,6 +2725,18 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Search mode: %1</source>
       <translation>وضع البحث: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;ملف السجل</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>اختصارات لوحة المفاتيح</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>الآن بناء مؤشر الكلمات الرئيسية: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3600,15 +3620,15 @@ from Stardict, Babylon and GLS dictionaries</source>
     </message>
     <message>
       <source>Interface Font</source>
-      <translation>واجهة الخط</translation>
+      <translation>خط الواجهة</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>عائلة الكسٽم</translation>
+      <translation>عائلة الخط المخصصة</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>حجم مخصص</translation>
+      <translation>حجم الخط المخصص</translation>
     </message>
   </context>
   <context>

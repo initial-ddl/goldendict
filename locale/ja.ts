@@ -930,6 +930,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>お気に入りをクリア</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>移動&amp;アップ</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>移動&amp;下へ</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2716,6 +2724,18 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Search mode: %1</source>
       <translation>検索モード: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;ログファイル</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>キーボードショートカット</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>現在、ヘッドワード索引を作成しています: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3599,11 +3619,11 @@ from Stardict, Babylon and GLS dictionaries</source>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>カスタムファミリー</translation>
+      <translation>カスタムフォントファミリー</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>カスタムサイズ</translation>
+      <translation>カスタムフォントサイズ</translation>
     </message>
   </context>
   <context>

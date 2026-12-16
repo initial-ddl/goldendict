@@ -932,6 +932,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>Effacer les favoris</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Move &amp; Up</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Déplacer et descendre</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2718,6 +2726,18 @@ Pour rechercher les symboles &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;
       <source>Search mode: %1</source>
       <translation>Mode recherche : %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Fichier journal</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Raccourcis clavier</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Construction actuelle de l’index des mots-têtes : </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3603,11 +3623,11 @@ des dictionnaires Stardict, Babylon et GLS</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Famille personnalisée</translation>
+      <translation>Famille de polices personnalisée</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Taille personnalisée</translation>
+      <translation>Taille de police personnalisée</translation>
     </message>
   </context>
   <context>

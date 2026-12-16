@@ -932,6 +932,14 @@ between classic and school orthography in cyrillic)</source>
       <source>Clear Favorites</source>
       <translation>Очисти омиљене</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Помери се и унапред</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Помери се и спусти</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2719,6 +2727,18 @@ To find &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos; symbols use &
       <source>Search mode: %1</source>
       <translation>Режим претраге: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Лог фајл</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Пречице на тастатури</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Сада градимо индекс главних речи: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3602,15 +3622,15 @@ from Stardict, Babylon and GLS dictionaries</source>
     </message>
     <message>
       <source>Interface Font</source>
-      <translation>Интерфејс Фонт</translation>
+      <translation>Фонт интерфејса</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Прилагођена породица</translation>
+      <translation>Прилагођена породица фонтова</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Прилагођена величина</translation>
+      <translation>Прилагођена величина фонта</translation>
     </message>
   </context>
   <context>

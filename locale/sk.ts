@@ -932,6 +932,14 @@ medzi klasickou a školskou ortografiou v azbuke)</translation>
       <source>Clear Favorites</source>
       <translation>Vymazať obľúbené</translation>
     </message>
+    <message>
+      <source>Move &amp;Up</source>
+      <translation>Move &amp; Up</translation>
+    </message>
+    <message>
+      <source>Move &amp;Down</source>
+      <translation>Presunúť a nadol</translation>
+    </message>
   </context>
   <context>
     <name>Forvo::ForvoArticleRequest</name>
@@ -2719,6 +2727,18 @@ Pre vyhľadanie znakov &apos;*&apos;, &apos;?&apos;, &apos;[&apos;, &apos;]&apos
       <source>Search mode: %1</source>
       <translation>Režim vyhľadávania: %1</translation>
     </message>
+    <message>
+      <source>&amp;Log File</source>
+      <translation>&amp;Log súbor</translation>
+    </message>
+    <message>
+      <source>Keyboard Shortcuts</source>
+      <translation>Klávesové skratky</translation>
+    </message>
+    <message>
+      <source>Now building headword index: </source>
+      <translation>Teraz budujeme index hlavičiek: </translation>
+    </message>
   </context>
   <context>
     <name>Mdx::MdxArticleRequest</name>
@@ -3597,11 +3617,11 @@ zo slovníkov Stardict, Babylon a GLS.</translation>
     </message>
     <message>
       <source>Custom family</source>
-      <translation>Vlastná rodina</translation>
+      <translation>Vlastná rodina písma</translation>
     </message>
     <message>
       <source>Custom size</source>
-      <translation>Vlastná veľkosť</translation>
+      <translation>Vlastná veľkosť písma</translation>
     </message>
   </context>
   <context>

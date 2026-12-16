@@ -306,8 +306,11 @@ protected:
   QAtomicInt FTS_index_completed;
   // headword cache: mmap'd sorted file for fast headword access
   QAtomicInt HW_cache_completed;
+  // headword Xapian index (suffix / multi-word lookups)
+  QAtomicInt HW_xapian_completed;
   long indexedHeadwordsCount = 0;
   long lastHWProgress        = 0;
+  int lastHWXapianProgress   = -1;
   bool synonymSearchEnabled;
   string dictionaryName;
   string originalDictionaryName;
@@ -605,6 +608,44 @@ public:
     return false;
   }
 
+  /// Dictionary has a Xapian headword index (suffix / multi-word lookups).
+  bool haveHeadwordsXapianIndex()
+  {
+    return Utils::AtomicInt::loadAcquire( HW_xapian_completed ) != 0;
+  }
+
+  /// Build the Xapian headword index. Default impl is a no-op.
+  virtual void makeHeadwordsXapianIndex( QAtomicInt & ) {}
+
+  /// Path to the Xapian headword index directory. BtreeDictionary sets this;
+  /// the base Class returns empty.
+  virtual std::string headwordsXapianPath() const
+  {
+    return {};
+  }
+
+  /// Whether this dictionary type can produce a Xapian headword index.
+  virtual bool supportsHeadwordsXapian() const
+  {
+    return false;
+  }
+
+  /// Called by the builder once the Xapian headword index is ready.
+  void markHeadwordsXapianCompleted()
+  {
+    HW_xapian_completed.ref();
+  }
+
+  /// Progress for building the Xapian headword index, 0-100.
+  void setIndexedHeadwordsXapianProgress( int progress );
+
+  /// Forget the last reported progress, so a new build attempt always notifies
+  /// its first update even when it starts at the same percentage.
+  void resetHeadwordsXapianProgress()
+  {
+    lastHWXapianProgress = -1;
+  }
+
   /// Create a duplicate of this dictionary instance
   /// This ensures the new instance inherits FTS state from the original
   virtual sptr< Class > duplicate()
@@ -668,6 +709,10 @@ string getFtsSuffix();
 /// Suffix appended to the index file path to form the headword cache path,
 /// analogous to getFtsSuffix() for full-text search.
 string getHeadwordsSuffix();
+
+/// Suffix appended to the index file path to form the Xapian headword index
+/// directory (suffix / multi-word lookups).
+string getHeadwordsXapianSuffix();
 
 /// Returns a random dictionary id useful for interactively created
 /// dictionaries.
